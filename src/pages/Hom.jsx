@@ -958,7 +958,7 @@ export default function NabaHero() {
                   playsInline
                   poster="/videos/naba-poster.jpg"
                 >
-                  <source src="../../public/Premium_B_B_SaaS_Hero_Video.mp4" type="video/mp4" />
+                  <source src="Premium_B_B_SaaS_Hero_Video.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </div>
@@ -1017,7 +1017,7 @@ export default function NabaHero() {
             <div className="w-full">
               <div className="overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.02] backdrop-blur-[2px]">
                 <img
-                  src="../../public/bottom_image.png"
+                  src="bottom_image.png"
                   alt="Naba additional features"
                   className="h-full min-h-[320px] w-full object-cover"
                 />

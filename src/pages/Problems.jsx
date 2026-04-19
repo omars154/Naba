@@ -87,11 +87,11 @@ function BackgroundGrid({ mask = true }) {
         backgroundSize: "60px 60px",
         ...(mask
           ? {
-              maskImage:
-                "radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)",
-              WebkitMaskImage:
-                "radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)",
-            }
+            maskImage:
+              "radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)",
+          }
           : {}),
       }}
     />
@@ -123,8 +123,8 @@ function SectionShell({ children, glow = "center" }) {
     glow === "left"
       ? "left-[15%] top-[32%]"
       : glow === "right"
-      ? "left-[78%] top-[38%]"
-      : "left-1/2 top-[40%]";
+        ? "left-[78%] top-[38%]"
+        : "left-1/2 top-[40%]";
 
   return (
     <section
@@ -287,7 +287,7 @@ const Problems = () => {
                     playsInline
                     preload="auto"
                   >
-                    <source src="../../public/Inventory_Problems_Video_Generation.mp4" type="video/mp4" />
+                    <source src="Inventory_Problems_Video_Generation.mp4" type="video/mp4" />
                   </video>
                 </div>
 
