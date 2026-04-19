@@ -241,8 +241,8 @@ function FeatureLabel({ node, visible, index, svgRect }) {
     node.align === "right"
       ? "translateX(0)"
       : node.align === "left"
-      ? "translateX(-100%)"
-      : "translateX(-50%)";
+        ? "translateX(-100%)"
+        : "translateX(-50%)";
 
   return (
     <div
@@ -292,11 +292,11 @@ function BackgroundGrid({ mask = true, opacity = 1 }) {
         backgroundSize: "60px 60px",
         ...(mask
           ? {
-              maskImage:
-                "radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)",
-              WebkitMaskImage:
-                "radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)",
-            }
+            maskImage:
+              "radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)",
+          }
           : {}),
         opacity,
         pointerEvents: "none",
@@ -339,8 +339,8 @@ function SectionShell({ children, glow = "center" }) {
     glow === "left"
       ? { left: "15%", top: "32%" }
       : glow === "right"
-      ? { left: "78%", top: "38%" }
-      : { left: "50%", top: "40%" };
+        ? { left: "78%", top: "38%" }
+        : { left: "50%", top: "40%" };
 
   return (
     <section
@@ -586,8 +586,81 @@ export default function NabaHero() {
           background: linear-gradient(to bottom, ${C.textMuted}, transparent);
         }
 
+        .hero-grid {
+          flex: 1;
+          display: grid;
+          grid-template-columns: 1fr 2fr 1fr;
+          grid-template-rows: 1fr;
+          align-items: center;
+          padding: 0 48px;
+          gap: 0;
+          position: relative;
+        }
+
+        .hero-grid-left {
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          padding-bottom: 40px;
+          z-index: 5;
+        }
+
+        .hero-grid-middle {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          height: 100%;
+        }
+
+        .hero-grid-right {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 32px;
+          padding-bottom: 40px;
+          opacity: 0;
+          animation: fadeIn 1s ease 1s forwards;
+          z-index: 5;
+        }
+
+        @media (max-width: 1024px) {
+          .hero-grid {
+            grid-template-columns: 1fr 1.5fr;
+            padding: 0 32px;
+          }
+          .hero-grid-right {
+            display: none;
+          }
+        }
+
         @media (max-width: 768px) {
-          .hero-sub { display: none; }
+          .hero-grid {
+            grid-template-columns: 1fr;
+            grid-template-rows: auto 1fr;
+            padding: 0 24px;
+            gap: 24px;
+            margin-top: 80px;
+          }
+          .hero-grid-left {
+            align-items: center;
+            text-align: center;
+            padding-bottom: 0;
+          }
+          .hero-headline {
+            font-size: clamp(32px, 8vw, 48px);
+          }
+          .hero-sub {
+            max-width: 100%;
+            display: block;
+          }
+          .hero-cta {
+            justify-content: center;
+          }
+          .hero-grid-middle {
+            height: auto;
+            min-height: 300px;
+          }
         }
       `}</style>
 
@@ -625,27 +698,12 @@ export default function NabaHero() {
           }}
         />
 
-        <div
-          style={{
-            flex: 1,
-            display: "grid",
-            gridTemplateColumns: "1fr 2fr 1fr",
-            gridTemplateRows: "1fr",
-            alignItems: "center",
-            padding: "0 48px",
-            gap: 0,
-            position: "relative",
-          }}
-        >
+        <div className="hero-grid">
           <div
+            className="hero-grid-left"
             style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: 24,
-              paddingBottom: 40,
               transform: `translate(${parallaxX * 0.3}px, ${parallaxY * 0.3}px)`,
               transition: "transform 0.4s ease",
-              zIndex: 5,
             }}
           >
             <div
@@ -686,12 +744,8 @@ export default function NabaHero() {
           </div>
 
           <div
+            className="hero-grid-middle"
             style={{
-              position: "relative",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              height: "100%",
               transform: `translate(${parallaxX * 0.5}px, ${parallaxY * 0.5}px)`,
               transition: "transform 0.4s ease",
             }}
@@ -755,17 +809,10 @@ export default function NabaHero() {
           </div>
 
           <div
+            className="hero-grid-right"
             style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-end",
-              gap: 32,
-              paddingBottom: 40,
               transform: `translate(${parallaxX * -0.3}px, ${parallaxY * 0.3}px)`,
               transition: "transform 0.4s ease",
-              opacity: 0,
-              animation: "fadeIn 1s ease 1s forwards",
-              zIndex: 5,
             }}
           >
             <div
